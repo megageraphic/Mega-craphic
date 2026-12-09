@@ -4,29 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ميجا جرافيك | المتاجر الإلكترونية والمنشآت الطبية</title>
-    
+
     <!-- الخطوط والأيقونات -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --bg-main: #0B0F19;           /* خلفية كحلي برمجية فاخرة */
-            --bg-card: #111827;           /* رمادي داكن للبطاقات */
-            --primary-blue: #00F0FF;      /* أزرق نيون تفاعلي */
-            --primary-hover: #00B8FF;     /* أزرق غامق للهوفر */
-            --gold-primary: #D4AF37;     /* ذهبي كلاسيكي فاخر */
+            --bg-main: #0B0F19;
+            --bg-card: #111827;
+            --primary-blue: #00F0FF;
+            --primary-hover: #00B8FF;
+            --gold-primary: #D4AF37;
             --gold-light: #F3E5AB;
-            
-            --medical-green: #10B981;    /* أخضر طبي فاخر */
+            --medical-green: #10B981;
             --medical-light: #A7F3D0;
-            
-            --text-main: #F3F4F6;         /* أبيض ناصع للنصوص */
-            --text-muted: #9CA3AF;        /* رمادي للنصوص الفرعية */
+            --text-main: #F3F4F6;
+            --text-muted: #9CA3AF;
             --border-color: rgba(0, 240, 255, 0.2);
             --btn-bg: #0088cc;
             --whatsapp-color: #25D366;
-            --facebook-color: #1877F2;
         }
 
         * {
@@ -42,14 +39,14 @@
             color: var(--text-main);
             line-height: 1.7;
             overflow-x: hidden;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
                 radial-gradient(circle at 90% 90%, rgba(0, 240, 255, 0.05) 0%, transparent 40%);
         }
 
         /* الهيدر وقائمة التنقل */
         header {
-            background: rgba(11, 15, 25, 0.9);
+            background: rgba(11, 15, 25, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             position: sticky;
@@ -139,15 +136,15 @@
 
         /* Hero Section */
         .hero {
-            padding: 4rem 2rem 3rem;
+            padding: 3.5rem 2rem 2.5rem;
             text-align: center;
             position: relative;
             border-bottom: 1px solid var(--border-color);
         }
 
         .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
+            font-size: 2.7rem;
+            margin-bottom: 0.9rem;
             font-weight: 900;
             color: #FFFFFF;
         }
@@ -163,26 +160,26 @@
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-muted);
             max-width: 800px;
             margin: 0 auto;
         }
 
-        /* Gallery Section */
+        /* Gallery Marquee Section */
         .gallery-section {
-            max-width: 1300px;
-            margin: 4rem auto;
-            padding: 0 2rem;
+            max-width: 1400px;
+            margin: 3.5rem auto;
+            padding: 0 1.5rem;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
 
         .section-header h2 {
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             color: var(--gold-primary);
             font-weight: 800;
             position: relative;
@@ -199,34 +196,128 @@
             right: 15%;
         }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 2rem;
+        .marquee-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
         }
 
+        .control-pill {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s ease;
+        }
+
+        .control-pill:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .control-pill.active {
+            background: rgba(0, 240, 255, 0.14);
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* حاوية الشريط المتحرك */
+        .marquee-wrapper {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            padding: 1rem 0;
+            border-radius: 20px;
+        }
+
+        .marquee-fade-left,
+        .marquee-fade-right {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 90px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .marquee-fade-left {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-main) 10%, transparent 100%);
+        }
+
+        .marquee-fade-right {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-main) 10%, transparent 100%);
+        }
+
+        .marquee-inner {
+            display: flex;
+            width: max-content;
+            animation: marqueeScrollRTL 75s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee-wrapper:hover .marquee-inner,
+        .marquee-wrapper.paused .marquee-inner {
+            animation-play-state: paused;
+        }
+
+        .marquee-wrapper.reverse .marquee-inner {
+            animation-direction: reverse;
+        }
+
+        /* الحركة المستمرة في اتجاه RTL */
+        @keyframes marqueeScrollRTL {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(50%);
+            }
+        }
+
+        .marquee-track {
+            display: flex;
+            align-items: stretch;
+        }
+
+        /* بطاقة التصميم داخل الشريط */
         .gallery-card {
+            width: 310px;
+            margin: 0 14px;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-            transition: all 0.35s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
             position: relative;
             display: flex;
             flex-direction: column;
+            flex-shrink: 0;
             cursor: pointer;
         }
 
         .gallery-card:hover {
-            transform: translateY(-8px);
+            transform: scale(0.95);
             border-color: var(--medical-green);
-            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.25);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
         }
 
         .image-container {
             width: 100%;
-            height: 260px;
+            height: 320px;
             overflow: hidden;
             position: relative;
             background-color: #0d1322;
@@ -236,50 +327,99 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.45s ease;
+            display: block;
         }
 
         .gallery-card:hover .image-container img {
-            transform: scale(1.08);
+            transform: scale(1.06);
+        }
+
+        /* طبقة التعتيم والتفاصيل عند تمرير الماوس */
+        .card-hover-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 15, 25, 0.55);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-card:hover .card-hover-overlay {
+            opacity: 1;
+        }
+
+        .overlay-title {
+            color: #FFFFFF;
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .overlay-subtitle {
+            color: var(--primary-blue);
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
         }
 
         .card-body {
-            padding: 1.2rem 1.5rem;
+            padding: 1rem 1.25rem;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .card-action {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
         }
 
-        /* رقم التصميم بخط صغير وأنيق */
         .img-tag {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         .btn-order-item {
-            background: var(--btn-bg);
+            background: linear-gradient(135deg, var(--btn-bg) 0%, #006699 100%);
             border: none;
             color: #FFFFFF;
-            padding: 0.5rem 1.2rem;
+            padding: 0.48rem 1.1rem;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             transition: all 0.3s ease;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .btn-order-item:hover {
-            background: #0077b5;
-            box-shadow: 0 0 15px rgba(0, 136, 204, 0.5);
-            transform: scale(1.03);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-hover) 100%);
+            color: #000000;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+            transform: scale(1.04);
         }
 
         /* نافذة إدخال البيانات Modal */
@@ -503,7 +643,7 @@
             color: var(--text-muted);
             text-align: center;
             padding: 2rem;
-            margin-top: 5rem;
+            margin-top: 4rem;
             border-top: 1px solid var(--border-color);
         }
 
@@ -528,11 +668,23 @@
                 flex-direction: column;
                 gap: 1rem;
             }
-            .hero h1 {
-                font-size: 2rem;
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
             }
-            .gallery-grid {
-                grid-template-columns: 1fr;
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .gallery-card {
+                width: 260px;
+                margin: 0 10px;
+            }
+            .image-container {
+                height: 260px;
+            }
+            .marquee-fade-left,
+            .marquee-fade-right {
+                width: 45px;
             }
         }
     </style>
@@ -546,14 +698,14 @@
                 <img src="100.png" alt="شعار ميجا جرافيك" class="header-logo">
                 <span class="logo-text">ميجا <span>جرافيك</span></span>
             </a>
-            
+
             <ul class="nav-links">
                 <li><a href="index.html">الرئيسية</a></li>
                 <li><a href="restaurants.html">المطاعم والكافيهات</a></li>
                 <li><a href="fashion.html">الملابس والموضة</a></li>
             </ul>
-            
-            <a href="https://wa.me/201010255123?text=مرحباً%20ميجا%20جرافيك،%20أرغب%20في%20طلب%20تصميم%20منشأة%20طبية/متجر" target="_blank" class="btn-contact">
+
+            <a href="https://wa.me/201010255123?text=مرحباً%20ميجا%20جرافيك،%20أرغب%20في%20طلب%20تصميم%20منشأة%20طبية/متجر" target="_blank" rel="noopener noreferrer" class="btn-contact">
                 <i class="fa-brands fa-whatsapp"></i>
                 تواصل معنا الآن
             </a>
@@ -566,14 +718,30 @@
         <p>استعراض شامل لأحدث نماذج المواقع والمتاجر الإلكترونية والمنصات الطبية من تصميم وتطوير <strong>ميجا جرافيك</strong>. حلول برمجة متكاملة وتصاميم حديثة متجاوبة مع كافة الشاشات.</p>
     </section>
 
-    <!-- معرض التصاميم (من 61.png إلى 90.png) -->
+    <!-- معرض التصاميم المتحرك (من 61.png إلى 90.png) -->
     <section class="gallery-section">
         <div class="section-header">
             <h2>معرض الأعمال والنماذج الاحترافية</h2>
         </div>
 
-        <div class="gallery-grid" id="galleryGrid">
-            <!-- سيتم توليد البطاقات ديناميكياً بواسطة JavaScript -->
+        <div class="marquee-controls">
+            <button type="button" class="control-pill" id="togglePlayBtn">
+                <i class="fa-solid fa-pause"></i>
+                <span>إيقاف مؤقت</span>
+            </button>
+            <button type="button" class="control-pill" id="toggleDirBtn">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>عكس الاتجاه</span>
+            </button>
+        </div>
+
+        <div class="marquee-wrapper" id="marqueeWrapper">
+            <div class="marquee-fade-right"></div>
+            <div class="marquee-inner" id="marqueeInner">
+                <div class="marquee-track" id="galleryTrackPrimary"></div>
+                <div class="marquee-track" id="galleryTrackClone" aria-hidden="true"></div>
+            </div>
+            <div class="marquee-fade-left"></div>
         </div>
     </section>
 
@@ -610,7 +778,7 @@
         <a href="tel:01010255123" class="floating-btn floating-call" title="إتصال هاتفي مباشر">
             <i class="fa-solid fa-phone"></i>
         </a>
-        <a href="https://wa.me/201010255123?text=مرحباً%20ميجا%20جرافيك،%20أستفسر%20عن%20المتاجر%20والمنشآت%20الطبية" target="_blank" class="floating-btn floating-whatsapp" title="تواصل مباشر عبر الواتساب">
+        <a href="https://wa.me/201010255123?text=مرحباً%20ميجا%20جرافيك،%20أستفسر%20عن%20المتاجر%20والمنشآت%20الطبية" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp" title="تواصل مباشر عبر الواتساب">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
@@ -619,56 +787,80 @@
     <footer>
         <p>جميع الحقوق محفوظة &copy; 2026 لموقع <strong>ميجا جرافيك</strong></p>
         <div class="footer-domain">
-            <a href="https://www.megacraphic.cloud" target="_blank">www.megacraphic.cloud</a>
+            <a href="https://www.megacraphic.cloud" target="_blank" rel="noopener noreferrer">www.megacraphic.cloud</a>
         </div>
     </footer>
 
-    <!-- السكربت لتوليد البطاقات والتحكم بالنوافذ وإرسال البيانات للبوت -->
+    <!-- السكربت لتوليد البطاقات والتحكم بالشريط المتحرك وإرسال البيانات -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const galleryGrid = document.getElementById('galleryGrid');
+            const marqueeWrapper = document.getElementById('marqueeWrapper');
+            const marqueeInner = document.getElementById('marqueeInner');
+            const galleryTrackPrimary = document.getElementById('galleryTrackPrimary');
+            const galleryTrackClone = document.getElementById('galleryTrackClone');
+            const togglePlayBtn = document.getElementById('togglePlayBtn');
+            const toggleDirBtn = document.getElementById('toggleDirBtn');
+
             const lightboxModal = document.getElementById('lightboxModal');
             const lightboxImg = document.getElementById('lightboxImg');
             const lightboxClose = document.getElementById('lightboxClose');
 
-            // عناصر نافذة إدخال البيانات
             const dataModal = document.getElementById('dataModal');
             const closeDataModal = document.getElementById('closeDataModal');
             const orderDataForm = document.getElementById('orderDataForm');
             const modalDesignTitle = document.getElementById('modalDesignTitle');
             const submitOrderBtn = document.getElementById('submitOrderBtn');
 
-            // بيانات بوت تليجرام
             const TELEGRAM_BOT_TOKEN = '8990133528:AAF-Pb82_knno-g_pYxE3qBeEH6_8FoCtvQ';
             const TELEGRAM_CHAT_ID = '5847571012';
 
+            let isManuallyPaused = false;
             let currentSelectedDesign = {
                 number: null,
                 imageUrl: ''
             };
 
-            // فتح نافذة إدخال البيانات
+            function syncMarqueePauseState() {
+                const modalOpen = dataModal.classList.contains('active') || lightboxModal.classList.contains('active');
+                marqueeWrapper.classList.toggle('paused', isManuallyPaused || modalOpen);
+            }
+
+            togglePlayBtn.addEventListener('click', () => {
+                isManuallyPaused = !isManuallyPaused;
+                togglePlayBtn.classList.toggle('active', isManuallyPaused);
+                togglePlayBtn.innerHTML = isManuallyPaused
+                    ? '<i class="fa-solid fa-play"></i><span>تشغيل الحركة</span>'
+                    : '<i class="fa-solid fa-pause"></i><span>إيقاف مؤقت</span>';
+                syncMarqueePauseState();
+            });
+
+            toggleDirBtn.addEventListener('click', () => {
+                const isReversed = marqueeWrapper.classList.toggle('reverse');
+                toggleDirBtn.classList.toggle('active', isReversed);
+            });
+
             window.openDataModal = function(event, designNumber, imageUrl) {
-                event.stopPropagation(); // منع فتح نافذة المعاينة الكبيرة
+                event.stopPropagation();
                 currentSelectedDesign.number = designNumber;
                 currentSelectedDesign.imageUrl = imageUrl;
-                
+
                 modalDesignTitle.innerText = `طلب تصميم رقم ${designNumber}`;
                 dataModal.classList.add('active');
+                syncMarqueePauseState();
             };
 
-            // إغلاق نافذة البيانات
             closeDataModal.addEventListener('click', () => {
                 dataModal.classList.remove('active');
+                syncMarqueePauseState();
             });
 
             dataModal.addEventListener('click', (e) => {
                 if (e.target === dataModal) {
                     dataModal.classList.remove('active');
+                    syncMarqueePauseState();
                 }
             });
 
-            // إرسال البيانات للتليجرام
             orderDataForm.addEventListener('submit', function(e) {
                 e.preventDefault();
 
@@ -699,6 +891,7 @@
                         alert('تم إرسال طلبك بنجاح! سيتواصل معك فريق ميجا جرافيك في أقرب وقت.');
                         orderDataForm.reset();
                         dataModal.classList.remove('active');
+                        syncMarqueePauseState();
                     } else {
                         throw new Error(data.description);
                     }
@@ -713,47 +906,65 @@
                 });
             });
 
-            // توليد بطاقات المعرض من 61.png إلى 90.png
-            for (let i = 61; i <= 90; i++) {
+            function createDesignCard(i) {
                 const card = document.createElement('div');
                 card.className = 'gallery-card';
                 const imageSrc = `${i}.png`;
-                const fullImageUrl = window.location.origin + window.location.pathname.replace('medical.html', '') + imageSrc;
+                const basePath = window.location.pathname.replace(/[^/]*$/, '');
+                const fullImageUrl = window.location.origin + basePath + imageSrc;
 
                 card.innerHTML = `
                     <div class="image-container">
-                        <img src="${imageSrc}" alt="نموذج ${i}" onerror="this.src='https://via.placeholder.com/600x400/111827/00F0FF?text=Mega+Graphic+${i}.png'">
+                        <img src="${imageSrc}" alt="نموذج ${i}" loading="lazy" onerror="this.src='https://via.placeholder.com/600x400/111827/00F0FF?text=Mega+Graphic+${i}.png'">
+                        <div class="card-hover-overlay">
+                            <span class="overlay-title">نموذج تصميم رقم ${i}</span>
+                            <span class="overlay-subtitle">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                اضغط لمعاينة التصميم بالكامل
+                            </span>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="card-action">
                             <span class="img-tag">تصميم رقم ${i}</span>
-                            <button class="btn-order-item" onclick="openDataModal(event, ${i}, '${fullImageUrl}')">
+                            <button type="button" class="btn-order-item" onclick="openDataModal(event, ${i}, '${fullImageUrl}')">
+                                <i class="fa-solid fa-paper-plane"></i>
                                 اطلب مثل هذا
                             </button>
                         </div>
                     </div>
                 `;
 
-                // عند النقر على الكارت تفتح الصورة بمقاسها الكامل
                 card.addEventListener('click', () => {
                     lightboxImg.src = imageSrc;
                     lightboxModal.classList.add('active');
+                    syncMarqueePauseState();
                 });
 
-                galleryGrid.appendChild(card);
+                return card;
             }
 
-            // إغلاق المعاينة الكبيرة
+            const totalItems = 30; // من 61 إلى 90
+            for (let i = 61; i <= 90; i++) {
+                galleryTrackPrimary.appendChild(createDesignCard(i));
+                galleryTrackClone.appendChild(createDesignCard(i));
+            }
+
+            marqueeInner.style.animationDuration = `${totalItems * 2500}ms`;
+
             lightboxClose.addEventListener('click', () => {
                 lightboxModal.classList.remove('active');
+                syncMarqueePauseState();
             });
 
             lightboxModal.addEventListener('click', (e) => {
                 if (e.target !== lightboxImg) {
                     lightboxModal.classList.remove('active');
+                    syncMarqueePauseState();
                 }
             });
         });
     </script>
 </body>
 </html>
+```[cite: 2]

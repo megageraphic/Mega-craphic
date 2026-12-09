@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ميجا جرافيك | تصميم مواقع المطاعم والكافيهات</title>
-    
+
     <!-- الخطوط والأيقونات -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -27,12 +27,14 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
             background-color: var(--bg-dark);
             color: var(--text-light);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         /* الهيدر وقائمة التنقل */
@@ -118,16 +120,16 @@
             margin: 0 auto;
         }
 
-        /* معرض الصور الشبكي */
+        /* معرض الصور المتحرك */
         .gallery-section {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 4rem auto;
-            padding: 0 2rem;
+            padding: 0 1.5rem;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
 
         .section-title h2 {
@@ -147,53 +149,191 @@
             right: 20%;
         }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1.5rem;
+        .marquee-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .control-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s ease;
+        }
+
+        .control-pill:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+        }
+
+        .control-pill.active {
+            background: rgba(212, 175, 55, 0.16);
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .marquee-wrapper {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            padding: 1rem 0;
+            border-radius: 20px;
+        }
+
+        .marquee-fade-left,
+        .marquee-fade-right {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 85px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .marquee-fade-left {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-dark) 10%, transparent 100%);
+        }
+
+        .marquee-fade-right {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-dark) 10%, transparent 100%);
+        }
+
+        .marquee-inner {
+            display: flex;
+            width: max-content;
+            animation: marqueeScrollRTL 95s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee-wrapper:hover .marquee-inner,
+        .marquee-wrapper.paused .marquee-inner {
+            animation-play-state: paused;
+        }
+
+        .marquee-wrapper.reverse .marquee-inner {
+            animation-direction: reverse;
+        }
+
+        @keyframes marqueeScrollRTL {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(50%);
+            }
+        }
+
+        .marquee-track {
+            display: flex;
+            align-items: stretch;
         }
 
         .gallery-card {
+            width: 260px;
+            margin: 0 12px;
             background: var(--bg-card);
             border: 1px solid var(--border-gold);
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
             position: relative;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            flex-shrink: 0;
         }
 
         .gallery-card:hover {
-            transform: translateY(-8px);
+            transform: scale(0.95);
             border-color: var(--gold-primary);
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+            background: #111;
         }
 
         .gallery-img {
             width: 100%;
-            height: 200px;
+            height: 100%;
             object-fit: cover;
             display: block;
-            background: #111;
-            transition: transform 0.3s ease;
+            transition: transform 0.35s ease;
         }
 
         .gallery-card:hover .gallery-img {
-            transform: scale(1.05);
+            transform: scale(1.06);
+        }
+
+        .card-hover-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.55);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 1rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-card:hover .card-hover-overlay {
+            opacity: 1;
+        }
+
+        .overlay-title {
+            color: var(--gold-light);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .overlay-badge {
+            color: #000000;
+            background: var(--gold-primary);
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .gallery-info {
             padding: 1rem;
             text-align: center;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
         }
 
         .gallery-info h4 {
             color: var(--gold-light);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             margin-bottom: 0.8rem;
         }
 
@@ -202,6 +342,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
             width: 100%;
             padding: 0.6rem;
             border-radius: 8px;
@@ -460,15 +601,17 @@
             color: var(--text-light);
             text-align: center;
             padding: 2rem;
-            margin-top: 5rem;
+            margin-top: 4rem;
             border-top: 1px solid var(--gold-primary);
         }
 
         @media (max-width: 768px) {
             .navbar { flex-direction: column; gap: 1rem; }
             .hero-banner h1 { font-size: 1.8rem; }
-            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-            .gallery-img { height: 140px; }
+            .gallery-card { width: 220px; margin: 0 10px; }
+            .image-container { height: 185px; }
+            .marquee-fade-left,
+            .marquee-fade-right { width: 45px; }
             .floating-buttons { bottom: 15px; left: 15px; gap: 10px; }
             .floating-back-btn { bottom: 15px; right: 15px; width: 50px; height: 50px; font-size: 1.5rem; }
             .floating-btn { width: 50px; height: 50px; font-size: 1.6rem; }
@@ -494,14 +637,30 @@
         <p>نقدم أفضل الحلول المبتكرة لتصميم المنيو التفاعلي، وأنظمة الطلب أونلاين وحجوزات الطاولات باحترافية عالية لتعزيز مبيعات مطعمك.</p>
     </section>
 
-    <!-- معرض الصور الديناميكي من 10.png إلى 50.png -->
+    <!-- معرض الصور المتحرك من 10.png إلى 50.png -->
     <section class="gallery-section">
         <div class="section-title">
             <h2>معرض أعمالنا ونماذج المنيو</h2>
         </div>
 
-        <div class="gallery-grid" id="galleryContainer">
-            <!-- سيتم إنشاء أظرف الصور تلقائياً بواسطة JavaScript -->
+        <div class="marquee-controls">
+            <button type="button" class="control-pill" id="togglePlayBtn">
+                <i class="fa-solid fa-pause"></i>
+                <span>إيقاف مؤقت</span>
+            </button>
+            <button type="button" class="control-pill" id="toggleDirBtn">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>عكس الاتجاه</span>
+            </button>
+        </div>
+
+        <div class="marquee-wrapper" id="marqueeWrapper">
+            <div class="marquee-fade-right"></div>
+            <div class="marquee-inner" id="marqueeInner">
+                <div class="marquee-track" id="galleryTrackPrimary"></div>
+                <div class="marquee-track" id="galleryTrackClone" aria-hidden="true"></div>
+            </div>
+            <div class="marquee-fade-left"></div>
         </div>
     </section>
 
@@ -543,7 +702,7 @@
         <a href="tel:01010255123" class="floating-btn floating-call" title="إتصال هاتفي مباشر">
             <i class="fa-solid fa-phone"></i>
         </a>
-        <a href="https://wa.me/201010255123?text=مرحباً%20ميجا%20جرافيك،%20أرغب%20في%20استفسار%20عن%20تصميم%20موقع%20مطعم" target="_blank" class="floating-btn floating-whatsapp" title="تواصل عبر الواتساب">
+        <a href="https://wa.me/201010255123?text=مرحباً%20ميجا%20جرافيك،%20أرغب%20في%20استفسار%20عن%20تصميم%20موقع%20مطعم" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp" title="تواصل عبر الواتساب">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
@@ -553,134 +712,178 @@
         <p>جميع الحقوق محفوظة &copy; 2026 لموقع <strong>ميجا جرافيك</strong></p>
     </footer>
 
-    <!-- السكربت لتوليد الصور والتحكم بالنوافذ وإرسال البيانات للبوت -->
+    <!-- السكربت لتوليد الصور والتحكم بالشريط المتحرك وإرسال البيانات للبوت -->
     <script>
-        const galleryContainer = document.getElementById('galleryContainer');
-        const lightboxModal = document.getElementById('lightboxModal');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxClose = document.getElementById('lightboxClose');
+        document.addEventListener("DOMContentLoaded", () => {
+            const marqueeWrapper = document.getElementById('marqueeWrapper');
+            const marqueeInner = document.getElementById('marqueeInner');
+            const galleryTrackPrimary = document.getElementById('galleryTrackPrimary');
+            const galleryTrackClone = document.getElementById('galleryTrackClone');
+            const togglePlayBtn = document.getElementById('togglePlayBtn');
+            const toggleDirBtn = document.getElementById('toggleDirBtn');
 
-        // عناصر نافذة البيانات
-        const dataModal = document.getElementById('dataModal');
-        const closeDataModal = document.getElementById('closeDataModal');
-        const orderDataForm = document.getElementById('orderDataForm');
-        const modalDesignTitle = document.getElementById('modalDesignTitle');
-        const submitOrderBtn = document.getElementById('submitOrderBtn');
+            const lightboxModal = document.getElementById('lightboxModal');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxClose = document.getElementById('lightboxClose');
 
-        // إعدادات تليجرام
-        const TELEGRAM_BOT_TOKEN = '8990133528:AAF-Pb82_knno-g_pYxE3qBeEH6_8FoCtvQ';
-        const TELEGRAM_CHAT_ID = '5847571012';
+            const dataModal = document.getElementById('dataModal');
+            const closeDataModal = document.getElementById('closeDataModal');
+            const orderDataForm = document.getElementById('orderDataForm');
+            const modalDesignTitle = document.getElementById('modalDesignTitle');
+            const submitOrderBtn = document.getElementById('submitOrderBtn');
 
-        // متغيرة لحفظ بيانات التصميم المختار حالياً
-        let currentSelectedDesign = {
-            number: null,
-            imageUrl: ''
-        };
+            const TELEGRAM_BOT_TOKEN = '8990133528:AAF-Pb82_knno-g_pYxE3qBeEH6_8FoCtvQ';
+            const TELEGRAM_CHAT_ID = '5847571012';
 
-        // فتح نافذة إدخال البيانات
-        function openDataModal(event, designNumber, imageUrl) {
-            event.stopPropagation(); // منع فتح الصورة الكبيرة
-            currentSelectedDesign.number = designNumber;
-            currentSelectedDesign.imageUrl = imageUrl;
-            
-            modalDesignTitle.innerText = `طلب تصميم رقم ${designNumber}`;
-            dataModal.classList.add('active');
-        }
+            let isManuallyPaused = false;
+            let currentSelectedDesign = {
+                number: null,
+                imageUrl: ''
+            };
 
-        // إغلاق نافذة البيانات
-        closeDataModal.addEventListener('click', () => {
-            dataModal.classList.remove('active');
-        });
+            function syncMarqueePauseState() {
+                const modalOpen = dataModal.classList.contains('active') || lightboxModal.classList.contains('active');
+                marqueeWrapper.classList.toggle('paused', isManuallyPaused || modalOpen);
+            }
 
-        // إغلاق نافذة البيانات عند الضغط خارجها
-        dataModal.addEventListener('click', (e) => {
-            if (e.target === dataModal) {
+            togglePlayBtn.addEventListener('click', () => {
+                isManuallyPaused = !isManuallyPaused;
+                togglePlayBtn.classList.toggle('active', isManuallyPaused);
+                togglePlayBtn.innerHTML = isManuallyPaused
+                    ? '<i class="fa-solid fa-play"></i><span>تشغيل الحركة</span>'
+                    : '<i class="fa-solid fa-pause"></i><span>إيقاف مؤقت</span>';
+                syncMarqueePauseState();
+            });
+
+            toggleDirBtn.addEventListener('click', () => {
+                const isReversed = marqueeWrapper.classList.toggle('reverse');
+                toggleDirBtn.classList.toggle('active', isReversed);
+            });
+
+            window.openDataModal = function(event, designNumber, imageUrl) {
+                event.stopPropagation();
+                currentSelectedDesign.number = designNumber;
+                currentSelectedDesign.imageUrl = imageUrl;
+
+                modalDesignTitle.innerText = `طلب تصميم رقم ${designNumber}`;
+                dataModal.classList.add('active');
+                syncMarqueePauseState();
+            };
+
+            closeDataModal.addEventListener('click', () => {
                 dataModal.classList.remove('active');
-            }
-        });
+                syncMarqueePauseState();
+            });
 
-        // إرسال البيانات للتليجرام عند اعتماد النموذج
-        orderDataForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const clientName = document.getElementById('clientName').value.trim();
-            const clientPhone = document.getElementById('clientPhone').value.trim();
-
-            if (!clientName || !clientPhone) return;
-
-            const originalBtnText = submitOrderBtn.innerHTML;
-            submitOrderBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...';
-            submitOrderBtn.disabled = true;
-
-            const textMessage = `📬 *طلب تصميم جديد - ميجا جرافيك*\n\n👤 *الاسم:* ${clientName}\n📞 *الهاتف:* ${clientPhone}\n🎨 *التصميم:* رقم ${currentSelectedDesign.number}\n🖼️ *رابط الصورة:* ${currentSelectedDesign.imageUrl}`;
-            const telegramApiUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-
-            fetch(telegramApiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: TELEGRAM_CHAT_ID,
-                    text: textMessage,
-                    parse_mode: 'Markdown'
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.ok) {
-                    alert('تم إرسال طلبك بنجاح! سيتواصل معك فريق ميجا جرافيك في أقرب وقت.');
-                    orderDataForm.reset();
+            dataModal.addEventListener('click', (e) => {
+                if (e.target === dataModal) {
                     dataModal.classList.remove('active');
-                } else {
-                    throw new Error(data.description);
+                    syncMarqueePauseState();
                 }
-            })
-            .catch(error => {
-                console.error('Telegram Error:', error);
-                alert('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.');
-            })
-            .finally(() => {
-                submitOrderBtn.innerHTML = originalBtnText;
-                submitOrderBtn.disabled = false;
-            });
-        });
-
-        // إنشاء عناصر الصور من 10 إلى 50 تلقائياً
-        for (let i = 10; i <= 50; i++) {
-            const card = document.createElement('div');
-            card.className = 'gallery-card';
-            const imageSrc = `${i}.png`;
-            const fullImageUrl = window.location.origin + window.location.pathname.replace('restaurants.html', '') + imageSrc;
-
-            card.innerHTML = `
-                <img src="${imageSrc}" alt="نموذج ${i}" class="gallery-img" onerror="this.onerror=null; this.src='100.png';">
-                <div class="gallery-info">
-                    <h4>تصميم رقم ${i}</h4>
-                    <button class="order-btn" onclick="openDataModal(event, ${i}, '${fullImageUrl}')">
-                        اطلب الآن
-                    </button>
-                </div>
-            `;
-
-            // عند النقر على الكارت يفتح الصورة بحجم كامل
-            card.addEventListener('click', () => {
-                lightboxImg.src = imageSrc;
-                lightboxModal.classList.add('active');
             });
 
-            galleryContainer.appendChild(card);
-        }
+            orderDataForm.addEventListener('submit', function(e) {
+                e.preventDefault();
 
-        // إغلاق نافذة الصورة المكبرة عند النقر على زر X
-        lightboxClose.addEventListener('click', () => {
-            lightboxModal.classList.remove('active');
-        });
+                const clientName = document.getElementById('clientName').value.trim();
+                const clientPhone = document.getElementById('clientPhone').value.trim();
 
-        // إغلاق نافذة الصورة المكبرة عند النقر في أي مكان خارج الصورة
-        lightboxModal.addEventListener('click', (e) => {
-            if (e.target !== lightboxImg) {
-                lightboxModal.classList.remove('active');
+                if (!clientName || !clientPhone) return;
+
+                const originalBtnText = submitOrderBtn.innerHTML;
+                submitOrderBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...';
+                submitOrderBtn.disabled = true;
+
+                const textMessage = `📬 *طلب تصميم جديد - ميجا جرافيك*\n\n👤 *الاسم:* ${clientName}\n📞 *الهاتف:* ${clientPhone}\n🎨 *التصميم:* رقم ${currentSelectedDesign.number}\n🖼️ *رابط الصورة:* ${currentSelectedDesign.imageUrl}`;
+                const telegramApiUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+                fetch(telegramApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: textMessage,
+                        parse_mode: 'Markdown'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.ok) {
+                        alert('تم إرسال طلبك بنجاح! سيتواصل معك فريق ميجا جرافيك في أقرب وقت.');
+                        orderDataForm.reset();
+                        dataModal.classList.remove('active');
+                        syncMarqueePauseState();
+                    } else {
+                        throw new Error(data.description);
+                    }
+                })
+                .catch(error => {
+                    console.error('Telegram Error:', error);
+                    alert('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.');
+                })
+                .finally(() => {
+                    submitOrderBtn.innerHTML = originalBtnText;
+                    submitOrderBtn.disabled = false;
+                });
+            });
+
+            function createRestaurantCard(i) {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+                const imageSrc = `${i}.png`;
+                const basePath = window.location.pathname.replace(/[^/]*$/, '');
+                const fullImageUrl = window.location.origin + basePath + imageSrc;
+
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${imageSrc}" alt="نموذج ${i}" class="gallery-img" loading="lazy" onerror="this.onerror=null; this.src='100.png';">
+                        <div class="card-hover-overlay">
+                            <span class="overlay-title">تصميم رقم ${i}</span>
+                            <span class="overlay-badge">
+                                <i class="fa-solid fa-expand"></i>
+                                معاينة بالحجم الكامل
+                            </span>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h4>تصميم رقم ${i}</h4>
+                        <button type="button" class="order-btn" onclick="openDataModal(event, ${i}, '${fullImageUrl}')">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            اطلب الآن
+                        </button>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    lightboxImg.src = imageSrc;
+                    lightboxModal.classList.add('active');
+                    syncMarqueePauseState();
+                });
+
+                return card;
             }
+
+            const totalItems = 41; // من 10 إلى 50
+            for (let i = 10; i <= 50; i++) {
+                galleryTrackPrimary.appendChild(createRestaurantCard(i));
+                galleryTrackClone.appendChild(createRestaurantCard(i));
+            }
+
+            marqueeInner.style.animationDuration = `${totalItems * 2300}ms`;
+
+            lightboxClose.addEventListener('click', () => {
+                lightboxModal.classList.remove('active');
+                syncMarqueePauseState();
+            });
+
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target !== lightboxImg) {
+                    lightboxModal.classList.remove('active');
+                    syncMarqueePauseState();
+                }
+            });
         });
     </script>
 </body>
 </html>
+```[cite: 3]
